@@ -6,3 +6,5 @@ coverage/
 shop_dump.sql
 docs/TASK_SCENARIOS.md
 docs/BRD.md
+Claude outputs/task1.patch
+Claude outputs/task1-files.zip
