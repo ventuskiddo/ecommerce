@@ -18,7 +18,7 @@ async function requireOrder(orderNo) {
  */
 async function handleInvoicePaid(data, at = clock.now()) {
   const order = await requireOrder(data.external_id);
-
+  const status =  data.amount < order.total_amount ? 'payment_review': 'paid';
   await withTransaction(async (client) => {
     await paymentRepo.insertCaptured(
       {
@@ -31,7 +31,7 @@ async function handleInvoicePaid(data, at = clock.now()) {
       },
       client,
     );
-    await orderRepo.updateStatus(order.id, 'paid', at, client);
+    await orderRepo.updateStatus(order.id, status, at, client);
   });
 }
 

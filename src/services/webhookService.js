@@ -44,9 +44,15 @@ async function processEvent(source, envelope) {
     await webhookEventRepo.insert({ ...record, processedAt: null });
     return 'ignored';
   }
+  try{
+    await handler(envelope.data, receivedAt);
+    await webhookEventRepo.insert({ ...record, processedAt: clock.now() });
 
-  await handler(envelope.data, receivedAt);
-  await webhookEventRepo.insert({ ...record, processedAt: clock.now() });
+  }catch(e){
+    if(e.code==='23505') return 'duplicate';
+    if(e.code==='P0001') return 'ignored';
+    throw e;
+  }
   return 'processed';
 }
 

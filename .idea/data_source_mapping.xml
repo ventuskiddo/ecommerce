@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourcePerFileMappings">
-    <file url="file://$PROJECT_DIR$/Repair File.sql" value="f84dec3b-12a7-45a0-aec8-9aa046b2955b" />
+    <file url="file://$PROJECT_DIR$/db/migrations/007_protections.sql" value="f84dec3b-12a7-45a0-aec8-9aa046b2955b" />
+    <file url="file://$PROJECT_DIR$/repair_file.sql" value="f84dec3b-12a7-45a0-aec8-9aa046b2955b" />
+    <file url="file://$PROJECT_DIR$/sql/break_test_1.sql" value="f84dec3b-12a7-45a0-aec8-9aa046b2955b" />
+    <file url="file://$PROJECT_DIR$/sql/summary_check.sql" value="f84dec3b-12a7-45a0-aec8-9aa046b2955b" />
   </component>
 </project>
